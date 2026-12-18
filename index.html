@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фонові зображення та стилізація блоків — Інтерактивна презентація</title>
+  <!-- Tailwind CSS для швидкої та адаптивної верстки -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Шрифти Inter та JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Іконки Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Анімація появи слайда */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Стилізація скролбару всередині блоків коду */
+    pre::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 6px;
+    }
+    pre::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Стиль фону для макета на 13-му слайді */
+    .mockup-bg {
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.5) 0%, transparent 50%),
+        linear-gradient(135deg, #0f172a 0%, #312e81 55%, #0c4a6e 100%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mockup-hero {
+      background-image:
+        linear-gradient(120deg, rgba(15, 23, 42, 0.72), rgba(49, 46, 129, 0.65)),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.65), transparent 55%);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.45);
+    }
+
+    .mockup-card {
+      background-color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+  <!-- Прогрес-бар зверху екрана -->
+  <div class="fixed top-0 left-0 w-full h-1.5 bg-slate-800/80 z-50">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 transition-all duration-300" style="width: 7.69%;"></div>
+  </div>
+
+  <!-- Верхня панель з назвою та індикатором -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-between text-slate-100">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+        <i class="fa-solid fa-palette"></i>
+      </div>
+      <span class="font-semibold text-sm sm:text-base tracking-tight">Фонові зображення та стилізація блоків</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span id="slideCounter" class="text-xs sm:text-sm font-mono bg-slate-900/80 border border-slate-700/80 text-indigo-300 px-3 py-1.5 rounded-lg">
+        1 / 13
+      </span>
+    </div>
+  </header>
+
+  <!-- Основна область для слайдів -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-center">
+    <div id="slideSurface" class="w-full bg-white border border-slate-200/90 rounded-2xl shadow-2xl shadow-black/40 p-6 sm:p-10 md:p-12 min-h-[520px] sm:min-h-[560px] flex flex-col justify-center relative overflow-hidden">
+
+      <!-- СЛАЙД 1: Титульний (темний акцентний) -->
+      <section class="slide active flex-col justify-center h-full relative z-10 -m-6 sm:-m-10 md:-m-12 p-6 sm:p-10 md:p-12 bg-slate-950 text-white min-h-[520px] sm:min-h-[560px]" data-slide="1">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-6">
+            <i class="fa-solid fa-layer-group"></i> Практична робота • HTML & CSS
+          </div>
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight max-w-4xl mb-5">
+            Фонові зображення та стилізація блоків
+          </h1>
+          <p class="text-lg sm:text-2xl text-slate-300 max-w-3xl leading-relaxed mb-8">
+            Закріплюємо <code class="text-sky-300 bg-slate-800/90 px-2 py-0.5 rounded-md text-base sm:text-xl">background-image</code>,
+            <code class="text-indigo-300 bg-slate-800/90 px-2 py-0.5 rounded-md text-base sm:text-xl">border-radius</code>,
+            <code class="text-emerald-300 bg-slate-800/90 px-2 py-0.5 rounded-md text-base sm:text-xl">box-shadow</code> та
+            <code class="text-amber-300 bg-slate-800/90 px-2 py-0.5 rounded-md text-base sm:text-xl">rgba()</code>
+          </p>
+          <div class="w-20 h-1.5 bg-gradient-to-r from-indigo-400 to-sky-400 rounded-full mb-8"></div>
+          <p class="text-sm text-slate-400 flex flex-wrap items-center gap-2">
+            <i class="fa-regular fa-keyboard"></i> Використовуйте кнопки нижче або стрілки
+            <kbd class="px-2 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">←</kbd>
+            <kbd class="px-2 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">→</kbd>
+            для навігації
+          </p>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 2: Мета роботи та інструменти -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="2">
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mb-2">Мета роботи та інструменти</h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-8">Що ми закріпимо та які сервіси знадобляться</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:border-indigo-400 transition">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Мета роботи</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Закріпити вміння додавати фонові зображення, заокруглювати кути й користуватися <code class="text-indigo-700 font-semibold">rgba()</code>.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:border-sky-400 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">CodePen</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Онлайн-редактор, у якому відкриваємо ваш проєкт із заняття 6.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:border-violet-400 transition">
+            <div class="w-11 h-11 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">ШІ-генератор</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Створення унікального фонового зображення для блока героя (рівень Senior).
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:border-emerald-400 transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Postimages</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Безкоштовний хостинг для отримання прямого посилання на власне зображення.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 3: Розділювач Junior -->
+      <section class="slide flex-col justify-center items-start h-full relative z-10" data-slide="3">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-mono text-xs sm:text-sm font-bold uppercase tracking-widest mb-4">
+          Рівень 1
+        </span>
+        <h2 class="text-4xl sm:text-6xl font-extrabold text-slate-900 mb-4">Junior</h2>
+        <p class="text-xl sm:text-2xl text-slate-600 max-w-2xl mb-8">
+          Фон і м'які кути — базове оформлення сторінки та карток.
+        </p>
+        <div class="w-24 h-1.5 bg-indigo-600 rounded-full"></div>
+      </section>
+
+      <!-- СЛАЙД 4: Junior (завдання) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="4">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold uppercase">Junior</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Завдання рівня</h2>
+        </div>
+        <p class="text-slate-500 text-sm sm:text-base mb-6">Виконайте 4 кроки для базової стилізації:</p>
+        <ol class="space-y-3.5">
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center">1</span>
+            <p class="text-slate-800 text-base sm:text-lg">Додати <code class="text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">background-image</code> до <code class="text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">body</code> (пряме посилання);</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center">2</span>
+            <p class="text-slate-800 text-base sm:text-lg">Задати <code class="text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">background-size: cover;</code></p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center">3</span>
+            <p class="text-slate-800 text-base sm:text-lg">Заокруглити картки (<code class="text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">border-radius</code>);</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center">4</span>
+            <p class="text-slate-800 text-base sm:text-lg">Перевірити, що текст добре читається на фоні.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- СЛАЙД 5: Junior (код) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="5">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold uppercase">Junior</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Приклад коду</h2>
+        </div>
+        <p class="text-slate-500 text-sm sm:text-base mb-5">Додайте стилі для <code class="text-indigo-700 font-semibold">body</code> та карток <code class="text-indigo-700 font-semibold">.card</code> у CSS:</p>
+
+        <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-950 shadow-xl">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+            <span class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-wider">
+              <i class="fa-brands fa-css3-alt"></i> CSS
+            </span>
+            <button onclick="copyCode(this)" class="copy-btn inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg transition cursor-pointer">
+              <i class="fa-regular fa-copy"></i> <span>Копіювати код</span>
+            </button>
+          </div>
+          <pre class="p-4 sm:p-6 text-xs sm:text-base overflow-x-auto leading-relaxed"><code><span class="text-rose-400">body</span> {
+  <span class="text-sky-300">background-image</span>: <span class="text-amber-300">url</span>(<span class="text-emerald-300">"https://images.unsplash.com/photo-1557683316-973673baf926"</span>);
+  <span class="text-sky-300">background-size</span>: <span class="text-amber-300">cover</span>;
+  <span class="text-sky-300">background-position</span>: <span class="text-amber-300">center</span>;
+  <span class="text-sky-300">background-repeat</span>: <span class="text-amber-300">no-repeat</span>;
+}
+
+<span class="text-emerald-400">.card</span> {
+  <span class="text-sky-300">border-radius</span>: <span class="text-amber-300">16px</span>;
+  <span class="text-sky-300">background</span>: <span class="text-amber-300">#ffffff</span>;
+  <span class="text-sky-300">padding</span>: <span class="text-amber-300">20px</span>;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 6: Розділювач Middle -->
+      <section class="slide flex-col justify-center items-start h-full relative z-10" data-slide="6">
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-mono text-xs sm:text-sm font-bold uppercase tracking-widest mb-4">
+          Рівень 2
+        </span>
+        <h2 class="text-4xl sm:text-6xl font-extrabold text-slate-900 mb-4">Middle</h2>
+        <p class="text-xl sm:text-2xl text-slate-600 max-w-2xl mb-8">
+          Більш виразна сторінка — тіні, заокруглені фото та напівпрозорість rgba().
+        </p>
+        <div class="w-24 h-1.5 bg-emerald-600 rounded-full"></div>
+      </section>
+
+      <!-- СЛАЙД 7: Middle (завдання) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="7">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-xs font-bold uppercase">Middle</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Завдання рівня</h2>
+        </div>
+        <p class="text-slate-500 text-sm sm:text-base mb-6">Усе з рівня Junior, а також:</p>
+        <ol class="space-y-3.5">
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center">1</span>
+            <p class="text-slate-800 text-base sm:text-lg">Заокруглити фото в галереї та картинку героя;</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center">2</span>
+            <p class="text-slate-800 text-base sm:text-lg">Додати тінь картинці героя (<code class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">box-shadow</code>);</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center">3</span>
+            <p class="text-slate-800 text-base sm:text-lg">Зробити картки напівпрозорими (<code class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">rgba</code>);</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center">4</span>
+            <p class="text-slate-800 text-base sm:text-lg">Підібрати колір фону так, щоб він не заважав тексту.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- СЛАЙД 8: Middle (код) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="8">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-xs font-bold uppercase">Middle</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Приклад коду</h2>
+        </div>
+        <p class="text-slate-500 text-sm sm:text-base mb-5">Додаємо тінь для фото та напівпрозорий фон карток із розмиттям:</p>
+
+        <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-950 shadow-xl">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+            <span class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-wider">
+              <i class="fa-brands fa-css3-alt"></i> CSS
+            </span>
+            <button onclick="copyCode(this)" class="copy-btn inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg transition cursor-pointer">
+              <i class="fa-regular fa-copy"></i> <span>Копіювати код</span>
+            </button>
+          </div>
+          <pre class="p-4 sm:p-6 text-xs sm:text-base overflow-x-auto leading-relaxed"><code><span class="text-emerald-400">.hero-img</span>,
+<span class="text-emerald-400">.gallery img</span> {
+  <span class="text-sky-300">border-radius</span>: <span class="text-amber-300">14px</span>;
+  <span class="text-sky-300">box-shadow</span>: <span class="text-amber-300">0 10px 25px rgba(0, 0, 0, 0.25)</span>;
+}
+
+<span class="text-emerald-400">.card</span> {
+  <span class="text-sky-300">background-color</span>: <span class="text-amber-300">rgba(255, 255, 255, 0.85)</span>;
+  <span class="text-sky-300">backdrop-filter</span>: <span class="text-amber-300">blur(4px)</span>;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 9: Розділювач Senior -->
+      <section class="slide flex-col justify-center items-start h-full relative z-10" data-slide="9">
+        <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-700 font-mono text-xs sm:text-sm font-bold uppercase tracking-widest mb-4">
+          Рівень 3
+        </span>
+        <h2 class="text-4xl sm:text-6xl font-extrabold text-slate-900 mb-4">Senior</h2>
+        <p class="text-xl sm:text-2xl text-slate-600 max-w-2xl mb-8">
+          Власний ШІ-фон і аватарка — унікальне візуальне оформлення кожного блока.
+        </p>
+        <div class="w-24 h-1.5 bg-violet-600 rounded-full"></div>
+      </section>
+
+      <!-- СЛАЙД 10: Senior (завдання) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="10">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-violet-100 text-violet-700 text-xs font-bold uppercase">Senior</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Завдання рівня</h2>
+        </div>
+        <p class="text-slate-500 text-sm sm:text-base mb-6">Усе з рівня Middle, а також:</p>
+        <ol class="space-y-3.5">
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-violet-600 text-white font-bold flex items-center justify-center">1</span>
+            <p class="text-slate-800 text-base sm:text-lg">Згенерувати у ШІ фон для свого героя й підключити через <strong>Postimages</strong>;</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-violet-600 text-white font-bold flex items-center justify-center">2</span>
+            <p class="text-slate-800 text-base sm:text-lg">Зробити аватарку у вигляді кола (<code class="text-violet-700 bg-violet-50 px-2 py-0.5 rounded">border-radius: 50%;</code>);</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-violet-600 text-white font-bold flex items-center justify-center">3</span>
+            <p class="text-slate-800 text-base sm:text-lg">Використати різні фони для різних блоків;</p>
+          </li>
+          <li class="flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <span class="w-8 h-8 shrink-0 rounded-lg bg-violet-600 text-white font-bold flex items-center justify-center">4</span>
+            <p class="text-slate-800 text-base sm:text-lg">Прокоментувати у коментарі до ДЗ, який запит (промпт) ви використали.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- СЛАЙД 11: Senior (код) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="11">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-violet-100 text-violet-700 text-xs font-bold uppercase">Senior</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Аватарка та різні фони</h2>
+        </div>
+        <p class="text-slate-500 text-sm sm:text-base mb-5">Два окремих блоки CSS для аватарки та секцій:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- CSS Аватарка -->
+          <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-950 flex flex-col shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-brands fa-css3-alt"></i> CSS (Аватарка)
+              </span>
+              <button onclick="copyCode(this)" class="copy-btn inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                <i class="fa-regular fa-copy"></i> <span>Копіювати код</span>
+              </button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed flex-1"><code><span class="text-emerald-400">.avatar</span> {
+  <span class="text-sky-300">width</span>: <span class="text-amber-300">120px</span>;
+  <span class="text-sky-300">height</span>: <span class="text-amber-300">120px</span>;
+  <span class="text-sky-300">object-fit</span>: <span class="text-amber-300">cover</span>;
+  <span class="text-sky-300">border-radius</span>: <span class="text-amber-300">50%</span>;
+  <span class="text-sky-300">border</span>: <span class="text-amber-300">3px solid #fff</span>;
+}</code></pre>
+          </div>
+
+          <!-- CSS Різні фони -->
+          <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-950 flex flex-col shadow-xl">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-brands fa-css3-alt"></i> CSS (Секції)
+              </span>
+              <button onclick="copyCode(this)" class="copy-btn inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                <i class="fa-regular fa-copy"></i> <span>Копіювати код</span>
+              </button>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed flex-1"><code><span class="text-emerald-400">.hero</span> {
+  <span class="text-sky-300">background-image</span>: <span class="text-amber-300">url</span>(<span class="text-emerald-300">"https://i.postimg.cc/..."</span>);
+  <span class="text-sky-300">background-size</span>: <span class="text-amber-300">cover</span>;
+}
+
+<span class="text-emerald-400">.gallery-section</span> {
+  <span class="text-sky-300">background-color</span>: <span class="text-amber-300">rgba(241, 245, 249, 0.85)</span>;
+}
+
+<span class="text-emerald-400">.footer-section</span> {
+  <span class="text-sky-300">background-color</span>: <span class="text-amber-300">rgba(15, 23, 42, 0.92)</span>;
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 12: Як здати домашнє завдання -->
+      <section class="slide flex-col justify-center h-full relative z-10 -m-6 sm:-m-10 md:-m-12 p-6 sm:p-10 md:p-12 bg-slate-950 text-white min-h-[520px] sm:min-h-[560px]" data-slide="12">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">Як здати домашнє завдання</h2>
+          <p class="text-slate-400 text-sm sm:text-base">4 прості кроки для відправки проєкту в MyStat</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+            <div class="text-3xl font-extrabold text-indigo-400 font-mono mb-3">01</div>
+            <p class="text-slate-200 text-sm sm:text-base">У правому верхньому куті CodePen натисніть кнопку <strong>«Share»</strong>.</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+            <div class="text-3xl font-extrabold text-sky-400 font-mono mb-3">02</div>
+            <p class="text-slate-200 text-sm sm:text-base">Оберіть пункт <strong>«Copy Link»</strong>.</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+            <div class="text-3xl font-extrabold text-emerald-400 font-mono mb-3">03</div>
+            <p class="text-slate-200 text-sm sm:text-base">Вставте посилання в коментар у <strong>MyStat</strong> (та додайте промпт ШІ для Senior).</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+            <div class="text-3xl font-extrabold text-amber-400 font-mono mb-3">04</div>
+            <p class="text-slate-200 text-sm sm:text-base">Перевірте, що посилання відкривається й веде саме на ваш проєкт.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 13: Як має виглядати готова сторінка (Живий CSS-макет) -->
+      <section class="slide flex-col justify-center h-full relative z-10" data-slide="13">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-xs font-bold uppercase">Результат</span>
+              <h2 class="text-xl sm:text-3xl font-bold text-slate-900">Як має виглядати готова сторінка</h2>
+            </div>
+            <p class="text-slate-500 text-xs sm:text-sm">Наочний макет із підписами всіх CSS-властивостей, які ми використали:</p>
+          </div>
+        </div>
+
+        <!-- Контейнер макета -->
+        <div class="mockup-bg rounded-2xl p-4 sm:p-6 border border-slate-300 shadow-inner relative overflow-hidden">
+          <!-- Бейдж фону body -->
+          <div class="inline-flex items-center gap-1.5 bg-slate-900/85 text-sky-300 text-[10px] sm:text-xs font-mono px-2.5 py-1 rounded-md mb-3 border border-sky-400/30">
+            <i class="fa-solid fa-image"></i> body: background-image + background-size: cover
+          </div>
+
+          <!-- Hero-банер з аватаркою -->
+          <div class="mockup-hero rounded-2xl p-4 sm:p-5 text-white flex flex-col sm:flex-row items-center gap-4 mb-4 border border-white/15">
+            <!-- Кругла аватарка -->
+            <div class="relative shrink-0">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-[3px] border-white bg-gradient-to-br from-indigo-400 via-sky-400 to-emerald-300 flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-user-astronaut text-2xl sm:text-3xl text-slate-900"></i>
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-violet-600 text-white text-[9px] font-mono px-1.5 py-0.5 rounded shadow">
+                border-radius: 50%
+              </span>
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <h3 class="text-lg sm:text-xl font-extrabold mb-1">Блок героя з власним фоном</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mb-2">ШІ-фон із Postimages, м’які кути та виразна тінь для об’єму.</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-1.5">
+                <span class="bg-slate-950/75 text-emerald-300 text-[10px] font-mono px-2 py-0.5 rounded">border-radius: 14px</span>
+                <span class="bg-slate-950/75 text-amber-300 text-[10px] font-mono px-2 py-0.5 rounded">box-shadow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Напівпрозорі картки rgba() -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div class="mockup-card rounded-2xl p-3.5 sm:p-4 border border-white/60 shadow-md">
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="font-bold text-slate-900 text-sm">Напівпрозора картка</h4>
+                <span class="text-[10px] font-mono bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">rgba(255,255,255,0.85)</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Завдяки <strong>rgba()</strong> та <strong>backdrop-filter: blur(4px)</strong> фон м’яко просвічується, а текст залишається чітким і читабельним.
+              </p>
+            </div>
+            <div class="mockup-card rounded-2xl p-3.5 sm:p-4 border border-white/60 shadow-md">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-bold text-slate-900 text-sm">Галерея (заокруглені фото)</h4>
+                <span class="text-[10px] font-mono bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">border-radius: 14px</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="h-12 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm"></div>
+                <div class="h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 shadow-sm"></div>
+                <div class="h-12 rounded-xl bg-gradient-to-br from-violet-400 to-fuchsia-500 shadow-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Темний напівпрозорий футер -->
+          <div class="rounded-xl px-4 py-2 text-center text-[11px] font-mono text-slate-200 border border-white/10" style="background-color: rgba(15, 23, 42, 0.9);">
+            .footer-section { background-color: rgba(15, 23, 42, 0.92); }
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Нижня панель навігації -->
+  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-6 pt-2 flex items-center justify-between gap-4">
+    <button id="prevBtn" onclick="changeSlide(-1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base border border-slate-700 transition cursor-pointer">
+      <i class="fa-solid fa-arrow-left"></i> Назад
+    </button>
+
+    <!-- Крапки-індикатори -->
+    <div id="dotsContainer" class="hidden md:flex items-center gap-2"></div>
+
+    <button id="nextBtn" onclick="changeSlide(1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base transition cursor-pointer shadow-lg shadow-indigo-500/25">
+      Далі <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </footer>
+
+  <!-- Сповіщення (Toast) про копіювання -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 font-semibold text-sm px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <i class="fa-solid fa-circle-check"></i> Код успішно скопійовано!
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const toast = document.getElementById('toast');
+
+    let currentSlide = 0;
+
+    // Створення клікабельних крапок-індикаторів
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer';
+      dot.setAttribute('aria-label', `Перейти до слайда ${i + 1}`);
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    const dots = dotsContainer.querySelectorAll('button');
+
+    function updateUI() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      dots.forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.className = 'w-7 h-2.5 rounded-full bg-indigo-400 transition-all duration-300 cursor-pointer';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-300 cursor-pointer';
+        }
+      });
+    }
+
+    function changeSlide(direction) {
+      const next = currentSlide + direction;
+      if (next >= 0 && next < totalSlides) {
+        currentSlide = next;
+        updateUI();
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateUI();
+    }
+
+    // Навігація клавіатурою (стрілки вліво / вправо)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // Копіювання коду (сумісно з iframe та GitHub Pages)
+    function copyCode(button) {
+      const codeBlock = button.closest('.rounded-xl').querySelector('pre code');
+      const text = codeBlock.innerText;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast();
+
+        const span = button.querySelector('span');
+        const originalText = span.textContent;
+        span.textContent = 'Скопійовано!';
+        button.classList.add('text-emerald-400');
+
+        setTimeout(() => {
+          span.textContent = originalText;
+          button.classList.remove('text-emerald-400');
+        }, 1800);
+      } catch (err) {
+        console.error('Помилка копіювання:', err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    let toastTimeout;
+    function showToast() {
+      clearTimeout(toastTimeout);
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2000);
+    }
+
+    // Ініціалізація
+    updateUI();
+  </script>
+</body>
+</html>
